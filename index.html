@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Raj Service Point</title>
+<meta name="description" content="Two-wheeler service and repair for Honda Activa and Shine, Hero Splendor and Passion. See inside your bike, check when your next service is due and book on WhatsApp.">
+<meta name="theme-color" content="#0e1d39">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Telugu:wght@400..800&family=Manrope:wght@400..800&display=swap">
+<link rel="stylesheet" href="css/site.css"><link rel="stylesheet" href="css/art.css">
+</head>
+<body class="site">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="in">
+  <a class="brand" href="#main"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M2 2h44v44H2z" fill="#0a1628" stroke="#00e8d6" stroke-width="2"/><circle cx="24" cy="24" r="13" fill="none" stroke="#e8edf5" stroke-width="3"/><circle cx="24" cy="24" r="4" fill="#f28c38"/><path d="M24 11v8M24 29v8M11 24h8M29 24h8" stroke="#e8edf5" stroke-width="3"/></svg><span lang="en">Raj Service Point</span><span lang="te">రాజ్ సర్వీస్ పాయింట్</span></a>
+  <nav aria-label="Main"><a href="#inside"><span lang="en">See inside</span><span lang="te">బండి లోపల</span></a><a href="#services"><span lang="en">Services</span><span lang="te">సర్వీసులు</span></a><a href="#due"><span lang="en">Service due</span><span lang="te">సర్వీస్ ఎప్పుడు</span></a><a href="#book"><span lang="en">Book</span><span lang="te">బుకింగ్</span></a><a href="#visit"><span lang="en">Visit</span><span lang="te">చిరునామా</span></a><a href="guide.html"><span lang="en">Workshop guide</span><span lang="te">వర్క్‌షాప్ గైడ్</span></a></nav>
+  <div class="langs" role="group" aria-label="Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="te" lang="te">తెలుగు</button></div>
+  <details class="menu"><summary aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></summary><div><a href="#inside"><span lang="en">See inside</span><span lang="te">బండి లోపల</span></a><a href="#services"><span lang="en">Services</span><span lang="te">సర్వీసులు</span></a><a href="#due"><span lang="en">Service due</span><span lang="te">సర్వీస్ ఎప్పుడు</span></a><a href="#book"><span lang="en">Book</span><span lang="te">బుకింగ్</span></a><a href="#visit"><span lang="en">Visit</span><span lang="te">చిరునామా</span></a><a href="guide.html"><span lang="en">Workshop guide</span><span lang="te">వర్క్‌షాప్ గైడ్</span></a></div></details>
+</div></header>
+
+<main id="main">
+<section class="hero">
+  <div class="stage grid" id="stage"></div>
+  <div class="pitch">
+    <h1><span lang="en">Raj Service Point</span><span lang="te">రాజ్ సర్వీస్ పాయింట్</span></h1>
+    <p><span lang="en">Service and repair for Activa, Shine, Splendor and Passion. Look inside your bike, check when it needs service, and book on WhatsApp.</span><span lang="te">యాక్టివా, షైన్, స్ప్లెండర్, ప్యాషన్ బండ్లకి సర్వీస్, రిపేర్. బండి లోపల చూడండి, సర్వీస్ ఎప్పుడో తెలుసుకోండి, WhatsApp లో బుక్ చేయండి.</span></p>
+    <div class="row"><a class="btn y" href="#book"><span lang="en">Book a service</span><span lang="te">సర్వీస్ బుక్ చేయండి</span></a><a class="btn w" href="#due"><span lang="en">Is my service due?</span><span lang="te">సర్వీస్ టైమ్ అయిందా?</span></a></div>
+  </div>
+</section>
+
+<section class="band" id="inside"><div class="in">
+  <h2><span lang="en">Touch a part.<br><em>See what it does.</em></span><span lang="te">పార్ట్‌ని తాకండి.<br><em>దాని పని చూడండి.</em></span></h2>
+  <p class="lead"><span lang="en">Or choose petrol, spark or charging and watch it travel through the bike.</span><span lang="te">లేదా పెట్రోల్, స్పార్క్, చార్జింగ్ ఎంచుకుని అది బండిలో ఎలా వెళ్తుందో చూడండి.</span></p>
+  <div class="seg" role="group" id="kind"><button type="button" data-kind="m" aria-pressed="true"><span lang="en">Motorcycle</span><span lang="te">బైక్</span></button><button type="button" data-kind="s" aria-pressed="false"><span lang="en">Scooter</span><span lang="te">స్కూటర్</span></button></div>
+  <div class="ins" id="insideView"></div>
+</div></section>
+
+<section class="band paper" id="services"><div class="in">
+  <h2><span lang="en">What we repair</span><span lang="te">మేము చేసే రిపేర్లు</span></h2>
+  <p class="lead"><span lang="en">Press one to start a booking for it.</span><span lang="te">బుక్ చేయడానికి ఒకటి నొక్కండి.</span></p>
+  <ul class="cells" id="svc"></ul>
+</div></section>
+
+<section class="band b9" id="due"><div class="in">
+  <h2><span lang="en">When is your <em>next service?</em></span><span lang="te">మీ <em>తర్వాతి సర్వీస్</em> ఎప్పుడు?</span></h2>
+  <p class="lead"><span lang="en">Choose your bike and set the kilometres on the meter.</span><span lang="te">మీ బండి ఎంచుకుని, మీటర్ మీద ఉన్న కిలోమీటర్లు పెట్టండి.</span></p>
+  <div class="due">
+    <div>
+      <div class="plates" id="duePlates"></div>
+      <label class="km" for="km"><span lang="en">Kilometres now</span><span lang="te">ఇప్పటి కిలోమీటర్లు</span><input id="km" type="number" inputmode="numeric" min="0" max="300000" value="14500"></label>
+      <input id="kmSlide" type="range" min="0" max="60000" step="100" value="14500" aria-label="Kilometres">
+    </div>
+    <div><div class="first" id="first" aria-live="polite"></div><ul class="bars" id="bars"></ul><p class="fine" id="dueNote"></p></div>
+  </div>
+</div></section>
+
+<section class="band paper"><div class="in show">
+  <a class="mock" href="guide.html#find/nostart" id="mock"></a>
+  <div class="say">
+    <h2><span lang="en">A guide for <em>our mechanics</em></span><span lang="te"><em>మా మెకానిక్‌ల</em> కోసం గైడ్</span></h2>
+    <p class="lead"><span lang="en">The workshop guide takes a mechanic from the complaint to the fault, one check at a time.</span><span lang="te">వర్క్‌షాప్ గైడ్ మెకానిక్‌ని సమస్య నుంచి ఫాల్ట్ వరకు ఒక్కో చెక్‌తో తీసుకెళ్తుంది.</span></p>
+    <ul><li><span lang="en">Shows where to look on the bike</span><span lang="te">బండిలో ఎక్కడ చూడాలో చూపిస్తుంది</span></li><li><span lang="en">Gives the right figures for each model</span><span lang="te">ప్రతి మోడల్‌కి సరైన విలువలు ఇస్తుంది</span></li><li><span lang="en">Works in English and Telugu, and without internet after the first visit</span><span lang="te">ఇంగ్లీష్, తెలుగులో ఉంటుంది; ఒకసారి తెరిచాక ఇంటర్నెట్ లేకపోయినా పనిచేస్తుంది</span></li></ul>
+    <a class="btn k" href="guide.html"><span lang="en">Open workshop guide</span><span lang="te">వర్క్‌షాప్ గైడ్ తెరవండి</span></a>
+  </div>
+</div></section>
+
+<section class="band b8" id="book"><div class="in book">
+  <div><h2><span lang="en">Book on <em>WhatsApp</em></span><span lang="te"><em>WhatsApp</em> లో బుక్ చేయండి</span></h2>
+  <p class="lead"><span lang="en">Fill this in and WhatsApp opens with the message ready. You read it and press send.</span><span lang="te">ఇది నింపితే మెసేజ్ సిద్ధంగా WhatsApp తెరుచుకుంటుంది. చూసి మీరే సెండ్ నొక్కండి.</span></p></div>
+  <form id="bookForm">
+    <label for="bName"><span lang="en">Your name</span><span lang="te">మీ పేరు</span><input id="bName" autocomplete="name" required></label>
+    <label for="bBike"><span lang="en">Bike</span><span lang="te">బండి</span><select id="bBike"></select></label>
+    <label class="full" for="bProb"><span lang="en">What is the problem?</span><span lang="te">సమస్య ఏమిటి?</span><select id="bProb"></select></label>
+    <label for="bDate"><span lang="en">Day you want to come</span><span lang="te">ఏ రోజు వస్తారు</span><input id="bDate" type="date"></label>
+    <label for="bKm"><span lang="en">Kilometres (if you know)</span><span lang="te">కిలోమీటర్లు (తెలిస్తే)</span><input id="bKm" type="number" inputmode="numeric" min="0"></label>
+    <div class="full row"><button class="btn y" type="submit"><span lang="en">Open WhatsApp</span><span lang="te">WhatsApp తెరవండి</span></button><a class="btn w" id="callBtn" hidden></a></div>
+    <p class="fine full" id="noNum" hidden><span lang="en">The shop's number is coming soon. Until then, choose the shop from your own contacts in WhatsApp.</span><span lang="te">షాప్ నంబర్ త్వరలో వస్తుంది. అప్పటివరకు WhatsApp లో మీ కాంటాక్ట్స్ నుంచి షాప్‌ని ఎంచుకోండి.</span></p>
+  </form>
+</div></section>
+
+<section class="band visit" id="visit"><div class="in">
+  <h2><span lang="en">Visit the shop</span><span lang="te">షాప్‌కి రండి</span></h2>
+  <dl id="visitList"></dl>
+</div></section>
+</main>
+<footer><div class="in"><span><span lang="en">Raj Service Point</span><span lang="te">రాజ్ సర్వీస్ పాయింట్</span></span><span><span lang="en">Independent workshop. Bike names belong to Honda and Hero MotoCorp.</span><span lang="te">స్వతంత్ర వర్క్‌షాప్. బండ్ల పేర్లు హోండా, హీరో మోటోకార్ప్ సంస్థలవి.</span></span></div></footer>
+<script src="js/config.js"></script><script src="js/data-bikes.js"></script><script src="js/data-problems.js"></script><script src="js/data-parts.js"></script><script src="js/data-inside.js"></script><script src="js/bike-art.js"></script><script src="js/common.js"></script><script src="js/inside.js"></script><script src="js/home.js"></script>
+</body></html>
