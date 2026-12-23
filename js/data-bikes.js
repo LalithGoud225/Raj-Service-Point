@@ -24,6 +24,32 @@ const SPEC_NAMES = {
 };
 const y = v => ({ v, ok: true }), q = v => ({ v, ok: false });
 
+/* Words used inside the figures, longest first: [English, Telugu, Hindi] */
+const FIG_WORDS = [
+  [" if the strainer is cleaned", ", స్ట్రైనర్ క్లీన్ చేస్తే", ", स्ट्रेनर साफ करने पर"],
+  ["change every 2 years", "2 ఏళ్లకి ఒకసారి మార్చాలి", "हर 2 साल में बदलें"],
+  ["older SCV110 manual", "పాత SCV110 మాన్యువల్", "पुराना SCV110 मैनुअल"],
+  ["older Shine SP", "పాత Shine SP", "पुरानी Shine SP"],
+  ["Front and rear", "ముందు, వెనుక", "आगे और पीछे"],
+  ["in and ex", "ఇన్‌లెట్, ఎగ్జాస్ట్", "इनलेट और एग्जॉस्ट"],
+  ["Rear axle nut", "వెనుక యాక్సిల్ నట్", "पिछला एक्सल नट"],
+  ["strainer plug", "స్ట్రైనర్ ప్లగ్", "स्ट्रेनर प्लग"],
+  ["both levers", "రెండు లివర్లు", "दोनों लीवर"],
+  ["engine hot", "ఇంజిన్ వేడిగా", "इंजन गरम"],
+  ["Drain bolt", "డ్రెయిన్ బోల్ట్", "ड्रेन बोल्ट"],
+  ["sleeve nut", "స్లీవ్ నట్", "स्लीव नट"],
+  ["self start", "సెల్ఫ్ స్టార్ట్", "सेल्फ स्टार्ट"],
+  ["or higher", "లేదా పైది", "या उससे ऊपर"],
+  ["exhaust", "ఎగ్జాస్ట్", "एग्जॉस्ट"],
+  ["others", "మిగతావి", "बाकी"],
+  ["Inlet", "ఇన్‌లెట్", "इनलेट"],
+  ["Front", "ముందు", "आगे"],
+  ["rear", "వెనుక", "पीछे"],
+  ["Main", "మెయిన్", "मेन"],
+  [" and ", ", ", " और "],
+  [" or ", " లేదా ", " या "]
+];
+
 const BIKES = {
   activa: {
     name: "Activa", te: "యాక్టివా", make: "Honda", kind: "s",

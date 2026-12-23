@@ -10,8 +10,8 @@ const SHOP = {
   phone: "",
   // Number the mechanics send "I am stuck" questions to. Leave "" to use the WhatsApp number above.
   ownerWhatsapp: "",
-  address: { en: "", te: "" },
+  address: { en: "", te: "", hi: "" },
   // Google Maps link: open the shop in Google Maps, Share, Copy link
   mapLink: "",
-  hours: { en: "", te: "" }            // Example: { en: "Mon to Sat, 9 am to 8 pm", te: "సోమ – శని, ఉ. 9 – రా. 8" }
+  hours: { en: "", te: "", hi: "" }    // Example: { en: "Mon to Sat, 9 am to 8 pm", te: "సోమ – శని, ఉ. 9 – రా. 8", hi: "सोम – शनि, सुबह 9 – रात 8" }
 };

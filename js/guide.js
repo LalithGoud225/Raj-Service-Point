@@ -16,26 +16,30 @@ const fits = x => fitsBike(x, bike(), APP.fuel);
 const stepsOf = p => p.steps.filter(fits);
 const checkTag = v => (v.ok ? "" : `<span class="chk">${T("check manual", "మాన్యువల్ చూడండి")}</span>`);
 
+const fig = v => (lang === "en" ? v : FIG_WORDS.reduce((s, w) => s.replaceAll(w[0], w[lang === "te" ? 1 : 2]), v));
+
 /* Figures were read for the BS6 (FI) models, so older bikes always get the "check manual" mark */
 function figures(keys) {
-  const rows = (keys || []).filter(k => bike().spec[k]).map(k => { const v = bike().spec[k]; return `<div><dt>${esc(L(SPEC_NAMES[k]))}</dt><dd>${esc(v.v)}${checkTag({ ok: v.ok && APP.fuel === "fi" })}</dd></div>`; });
+  const rows = (keys || []).filter(k => bike().spec[k]).map(k => { const v = bike().spec[k]; return `<div><dt>${esc(L(SPEC_NAMES[k]))}</dt><dd>${esc(fig(v.v))}${checkTag({ ok: v.ok && APP.fuel === "fi" })}</dd></div>`; });
   return rows.length ? `<dl class="figs">${rows.join("")}</dl>` : "";
 }
 const picker = () => `<div class="plates">${Object.entries(BIKES).map(([id, b]) => plate(id, b, id === APP.bike, "data-bike")).join("")}</div>`;
 const fuelSwitch = () => `<div class="seg" role="group" aria-label="${T("Fuel system", "ఫ్యూయల్ సిస్టమ్")}"><button type="button" data-fuel="fi" aria-pressed="${APP.fuel === "fi"}">${T("BS6, with FI", "BS6, FI ఉన్నది")}</button><button type="button" data-fuel="carb" aria-pressed="${APP.fuel === "carb"}">${T("Older, carburettor", "పాతది, కార్బురేటర్")}</button></div>`;
 
 /* ── find ── */
-const norm = s => s.toLowerCase().replace(/\s+/g, " ").trim();
+/* Hindi can be typed with or without the small dot and moon (फ़/फ, धुआँ/धुआं), so both count as the same */
+const norm = s => s.toLowerCase().normalize("NFD").replace(/\u093c/g, "").replace(/\u0901/g, "\u0902").replace(/\s+/g, " ").trim();
+const words3 = p => (p ? [...p, HI[p[0]] || ""] : []);
 function problemList() {
   const words = norm(APP.q).split(" ").filter(Boolean);
   const hit = text => words.every(w => norm(text).includes(w));
-  const list = PROBLEMS.filter(fits).filter(p => !words.length || hit([p.k, ...p.n, ...p.sub, ...stepsOf(p).flatMap(s => [...s.t, ...(s.parts || [])])].join(" ")));
+  const list = PROBLEMS.filter(fits).filter(p => !words.length || hit([p.k, ...words3(p.n), ...words3(p.sub), ...stepsOf(p).flatMap(s => [...words3(s.t), ...words3(s.parts)])].join(" ")));
   let out = Object.entries(GROUPS).map(([g, name]) => {
     const items = list.filter(p => p.g === g);
     return items.length ? `<section class="grp"><h2>${esc(L(name))}</h2><div class="probs">${items.map(p => `<a href="#find/${p.id}">${icon(p.icon)}<span><b>${esc(L(p.n))}</b><small>${esc(L(p.sub))}</small></span></a>`).join("")}${"<i></i>".repeat((6 - items.length % 6) % 6 % 3)}</div></section>` : "";
   }).join("");
   if (words.length) {
-    const parts = PARTS.filter(p => hit([p.k, ...p.n].join(" ")));
+    const parts = PARTS.filter(p => hit([p.k, ...words3(p.n)].join(" ")));
     const notes = getNotes().filter(n => hit(`${n.bike} ${n.problem} ${n.fix}`));
     if (parts.length) out += `<section class="grp"><h2>${T("Parts", "పార్ట్‌లు")}</h2><p>${parts.map(p => `<a href="#parts/${p.id}">${esc(L(p.n))}</a>`).join(", ")}</p></section>`;
     if (notes.length) out += `<section class="grp"><h2>${T("From your shop notes", "మీ షాప్ నోట్స్ నుంచి")}</h2><ul class="log">${notes.map(noteRow).join("")}</ul></section>`;
@@ -65,7 +69,7 @@ function drawFlow() {
   } else {
     const s = st[APP.cur], bad = APP.marks[markKey(s)] === "bad";
     card = `<div class="card">${s.warn ? `<p class="warn">${esc(L(s.warn))}</p>` : ""}
-      <span class="step">${T(`Check ${APP.cur + 1} of ${n}`, `చెక్ ${APP.cur + 1} / ${n}`)}</span><h2 id="stepTitle" tabindex="-1">${esc(L(s.t))}</h2><p>${esc(L(s.how))}</p>${figures(s.spec)}
+      <span class="step">${T(`Check ${APP.cur + 1} of ${n}`, `చెక్ ${APP.cur + 1} / ${n}`, `जाँच ${APP.cur + 1} / ${n}`)}</span><h2 id="stepTitle" tabindex="-1">${esc(L(s.t))}</h2><p>${esc(L(s.how))}</p>${figures(s.spec)}
       ${bad ? `<div class="fix"><h3>${T("Do this", "ఇలా చేయండి")}</h3><p>${esc(L(s.fix))}</p>${s.parts ? `<h3>${T("Keep ready", "సిద్ధంగా ఉంచుకోండి")}</h3><p>${esc(L(s.parts))}</p>` : ""}
         <div class="row"><button class="btn k" type="button" data-save>${T("Fixed. Save a note", "సరైంది. నోట్ సేవ్ చేయండి")}</button><button class="btn o" type="button" data-next>${T("Not fixed. Next check", "సరి కాలేదు. తర్వాతి చెక్")}</button></div></div>`
         : `<div class="row"><button class="btn k" type="button" data-ok>${T("This is OK. Next", "ఇది బాగుంది. తర్వాత")}</button><button class="btn r" type="button" data-bad>${T("Problem is here", "సమస్య ఇక్కడే")}</button></div>`}
@@ -73,7 +77,7 @@ function drawFlow() {
   }
   const steps0 = p.steps, look = done ? null : WHERE[p.id][steps0.indexOf(st[APP.cur])].split(" ");
   view.innerHTML = `<section class="gb dk"><div class="in"><a class="back" href="#find">${T("← All problems", "← అన్ని సమస్యలు")}</a>
-    <h1>${esc(L(p.n))}</h1><p class="lead" style="margin-top:8px">${esc(T(bike().make + " " + bike().name, bike().te))}, ${APP.fuel === "fi" ? T("BS6 with FI", "BS6 FI") : T("older, carburettor", "పాతది, కార్బురేటర్")}. ${T("The easy and cheap checks come first.", "సులువైన, ఖర్చు తక్కువ చెక్‌లు ముందు ఉన్నాయి.")}</p>
+    <h1>${esc(L(p.n))}</h1><p class="lead" style="margin-top:8px">${esc(T(bike().make + " " + bike().name, bike().te, hindi(bike().name)))}, ${APP.fuel === "fi" ? T("BS6 with FI", "BS6 FI") : T("older, carburettor", "పాతది, కార్బురేటర్")}. ${T("The easy and cheap checks come first.", "సులువైన, ఖర్చు తక్కువ చెక్‌లు ముందు ఉన్నాయి.")}</p>
     <div class="prog" aria-hidden="true">${st.map((s, i) => `<i class="${APP.marks[markKey(s)] || ""} ${i === APP.cur ? "cur" : ""}"></i>`).join("")}</div></div></section>
     <section class="gb lt paper flowpage"><div class="in"><div class="flow">${look ? `<div class="where"><div class="look"></div><p>${T("Look here", "ఇక్కడ చూడండి")}: ${esc([...new Set(SILENT(look, bike().kind, APP.fuel))].filter(id => !hiddenParts(bike().kind, APP.fuel).includes(id)).map(id => (id === "wheel" ? T("Wheels", "చక్రాలు") : L(partOf(id).n))).join(", "))}</p></div>` : ""}${side}${card}</div></div></section>`;
   if (look) closeUp(view.querySelector(".look"), bike().kind, APP.fuel, look, wide.matches ? 560 : 500, wide.matches ? 1.9 : 2.5);
@@ -90,9 +94,10 @@ const stopTalk = () => { if ("speechSynthesis" in window) speechSynthesis.cancel
 function talk(text) {
   if (!("speechSynthesis" in window)) return toast(T("This browser cannot read aloud.", "ఈ బ్రౌజర్ చదివి వినిపించలేదు."));
   if (speechSynthesis.speaking) return stopTalk();
-  const want = lang === "te" ? "te" : "en", voices = speechSynthesis.getVoices();
+  const want = lang, voices = speechSynthesis.getVoices();
   const v = voices.find(x => x.lang.replace("_", "-").toLowerCase() === want + "-in") || voices.find(x => x.lang.toLowerCase().startsWith(want));
   if (lang === "te" && voices.length && !v) return toast("ఈ ఫోన్‌లో తెలుగు వాయిస్ లేదు. Settings లో Text-to-speech కి వెళ్లి తెలుగు డౌన్‌లోడ్ చేయండి.");
+  if (lang === "hi" && voices.length && !v) return toast("इस फोन में हिंदी आवाज़ नहीं है। Settings में Text-to-speech में जाकर हिंदी डाउनलोड करें।");
   const u = new SpeechSynthesisUtterance(text); u.lang = want + "-IN"; if (v) u.voice = v; u.rate = .92; speechSynthesis.speak(u);
 }
 
@@ -100,9 +105,9 @@ function talk(text) {
 function drawSpecs() {
   const b = bike(), act = { R: ["change", "మార్చాలి"], C: ["clean", "క్లీన్ చేయాలి"], I: ["check", "చూడాలి"] };
   const top = ["oil", "gap", "tyre", "valve"].filter(k => b.spec[k]);
-  view.innerHTML = `<section class="gb dk"><div class="in"><h1>${T("Bike figures", "బైక్ విలువలు")}</h1>${picker()}<dl class="keys">${top.map(k => `<div><dt>${esc(L(SPEC_NAMES[k]))}</dt><dd>${esc(b.spec[k].v.replace(/ \(.*\)$/, ""))}<small>${esc((b.spec[k].v.match(/ \((.*)\)$/) || ["", ""])[1])}</small>${checkTag(b.spec[k])}</dd></div>`).join("")}</dl></div></section>
+  view.innerHTML = `<section class="gb dk"><div class="in"><h1>${T("Bike figures", "బైక్ విలువలు")}</h1>${picker()}<dl class="keys">${top.map(k => `<div><dt>${esc(L(SPEC_NAMES[k]))}</dt><dd>${esc(fig(b.spec[k].v.replace(/ \(.*\)$/, "")))}<small>${esc(fig((b.spec[k].v.match(/ \((.*)\)$/) || ["", ""])[1]))}</small>${checkTag(b.spec[k])}</dd></div>`).join("")}</dl></div></section>
   <section class="gb lt paper"><div class="in two"><div><h2>${esc(L(b.model))}</h2>
-    <table class="spec"><tbody>${Object.entries(b.spec).map(([k, v]) => `<tr><th scope="row">${esc(L(SPEC_NAMES[k]))}</th><td>${esc(v.v)}${checkTag(v)}</td></tr>`).join("")}</tbody></table>
+    <table class="spec"><tbody>${Object.entries(b.spec).map(([k, v]) => `<tr><th scope="row">${esc(L(SPEC_NAMES[k]))}</th><td>${esc(fig(v.v))}${checkTag(v)}</td></tr>`).join("")}</tbody></table>
     <p class="fine">${T("Source", "ఆధారం")}: ${esc(b.src)}. ${T("Figures marked “check manual” come from an older or related model. These are BS6 figures; older bikes can be different.", "“మాన్యువల్ చూడండి” గుర్తు ఉన్నవి పాత లేదా దగ్గరి మోడల్ నుంచి తీసుకున్నవి. ఇవి BS6 విలువలు; పాత బండ్లకి వేరుగా ఉండవచ్చు.")}</p></div>
     <div><p class="note">${esc(L(b.note))}</p><h2 style="margin-top:34px">${T("Every how many km", "ఎన్ని కి.మీ.కి ఒకసారి")}</h2>
     <table class="spec"><tbody>${b.due.map(d => `<tr><th scope="row">${esc(T(d[0], d[1]))}</th><td>${d[2].toLocaleString("en-IN")} ${T("km", "కి.మీ.")}, ${esc(L(act[d[3]]))}</td></tr>`).join("")}</tbody></table></div></div></section>`;
@@ -131,7 +136,7 @@ function playCode(code) {
   stopLamp();
   const long = Math.floor(code / 10), short = code % 10, seq = [...Array(long).fill(1300), ...Array(short).fill(450)];
   $("pulse").innerHTML = seq.map(d => `<i class="${d > 1000 ? "l" : ""}"></i>`).join("");
-  $("lampText").textContent = T(`Code ${code}: ${long ? long + " long, " : ""}${short} short`, `కోడ్ ${code}: ${long ? long + " పొడవు, " : ""}${short} చిన్నవి`);
+  $("lampText").textContent = T(`Code ${code}: ${long ? long + " long, " : ""}${short} short`, `కోడ్ ${code}: ${long ? long + " పొడవు, " : ""}${short} చిన్నవి`, `कोड ${code}: ${long ? long + " लंबी, " : ""}${short} छोटी`);
   const lamp = $("lamp"); lamp.classList.remove("on"); let t = 300;
   for (const d of seq) { lampTimers.push(setTimeout(() => lamp.classList.add("on"), t), setTimeout(() => lamp.classList.remove("on"), t + d)); t += d + 450; }
 }

@@ -60,7 +60,7 @@ function insideView(host, opts) {
     } else {
       const s = sys(), list = steps(), i = Math.min(st.step, list.length - 1), c = list[i], k = kind(), f = opts.fuel();
       light(svg, SILENT(c.at.split(" "), k, f)); light(svg, SILENT(list.flatMap(x => x.at.split(" ")), k, f), "was");
-      panel.innerHTML = `<p class="count">${T(`Step ${i + 1} of ${list.length}`, `స్టెప్ ${i + 1} / ${list.length}`)}</p><h3>${esc(L(c.t))}</h3><p class="say1">${esc(L(c.say))}</p><div class="stops"><b>${T("If it stops here", "ఇక్కడే ఆగిపోతే")}</b><p>${esc(L(c.stop))}</p></div>
+      panel.innerHTML = `<p class="count">${T(`Step ${i + 1} of ${list.length}`, `స్టెప్ ${i + 1} / ${list.length}`, `स्टेप ${i + 1} / ${list.length}`)}</p><h3>${esc(L(c.t))}</h3><p class="say1">${esc(L(c.say))}</p><div class="stops"><b>${T("If it stops here", "ఇక్కడే ఆగిపోతే")}</b><p>${esc(L(c.stop))}</p></div>
         <div class="row"><button class="btn y" type="button" data-run>${st.timer ? T("Pause", "ఆపండి") : T("Play", "ప్లే చేయండి")}</button><button class="btn w" type="button" data-step="${(i + 1) % list.length}">${i + 1 < list.length ? T("Next", "తర్వాత") : T("From the start", "మొదటి నుంచి")}</button></div><p><a class="go" href="${faultLink(typeof s.fault === "string" ? s.fault : s.fault[k])}">${T("Find this fault step by step", "ఈ ఫాల్ట్‌ని ఒక్కో స్టెప్‌లో కనుక్కోండి")}</a></p>`;
       rail.innerHTML = `<ol class="ins-steps">${list.map((x, n) => `<li class="${n < i ? "past" : n === i ? "now" : ""}"><button type="button" data-step="${n}" ${n === i ? 'aria-current="step"' : ""}><i>${n + 1}</i><span>${esc(L(x.t))}</span></button></li>`).join("")}</ol>`;
     }

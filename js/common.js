@@ -3,10 +3,12 @@ const store = {
   get(k, d) { try { const v = localStorage.getItem("rsp." + k); return v === null ? d : JSON.parse(v); } catch { return d; } },
   set(k, v) { try { localStorage.setItem("rsp." + k, JSON.stringify(v)); return true; } catch { return false; } }
 };
-let lang = new URLSearchParams(location.search).get("lang") || store.get("lang", null) || ((navigator.language || "").startsWith("te") ? "te" : "en");
-if (lang !== "te") lang = "en";
-const L = p => (p ? p[lang === "te" ? 1 : 0] : "");
-const T = (en, te) => (lang === "te" ? te : en);
+let lang = new URLSearchParams(location.search).get("lang") || store.get("lang", null) || (navigator.language || "").slice(0, 2);
+if (!["en", "te", "hi"].includes(lang)) lang = "en";
+/* Texts are written [English, Telugu]; the Hindi is looked up in lang-hi.js by the English text */
+const hindi = en => HI[en] ?? en;
+const T = (en, te, hi) => (lang === "te" ? te : lang === "hi" ? hi ?? hindi(en) : en);
+const L = p => (p ? T(p[0], p[1]) : "");
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const digits = s => String(s || "").replace(/\D/g, "");
 /* With no number saved, WhatsApp opens and lets the person choose the contact */
@@ -16,7 +18,6 @@ function setLang(l) {
   lang = l; store.set("lang", l);
   document.documentElement.lang = l;
   document.querySelectorAll("[data-lang]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === l)));
-  document.querySelectorAll("[data-ph-en]").forEach(i => { i.placeholder = l === "te" ? i.dataset.phTe : i.dataset.phEn; });
   document.dispatchEvent(new Event("langchange"));
 }
 document.addEventListener("click", e => { const b = e.target.closest("[data-lang]"); if (b) setLang(b.dataset.lang); });

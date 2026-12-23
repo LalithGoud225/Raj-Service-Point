@@ -12,7 +12,7 @@ const PROBLEMS = [
 { id: "nostart", g: "start", icon: "kick",
   n: ["Engine does not start", "ఇంజిన్ స్టార్ట్ అవ్వడం లేదు"],
   sub: ["Self or kick turns the engine, but it does not fire", "సెల్ఫ్ లేదా కిక్ తిరుగుతుంది, కానీ స్టార్ట్ అవ్వదు"],
-  k: "start avvatledu start kavatledu bandi start avvadam ledu not starting kick no start",
+  k: "start avvatledu start kavatledu bandi start avvadam ledu not starting kick no start चालू शुरू गाड़ी स्टार्ट नहीं chalu nahi hota gadi start nahi",
   steps: [
    { t: ["Petrol and stop switch", "పెట్రోల్, స్టాప్ స్విచ్"],
      how: ["Open the tank and look inside; the gauge can be wrong. Put the engine stop switch on RUN.", "ట్యాంక్ తెరిచి లోపల చూడండి; గేజ్ తప్పు చూపవచ్చు. ఇంజిన్ స్టాప్ స్విచ్ RUN లో పెట్టండి."],
@@ -42,7 +42,7 @@ const PROBLEMS = [
 { id: "selfstart", g: "start", icon: "bolt",
   n: ["Self start not working", "సెల్ఫ్ స్టార్ట్ పని చేయడం లేదు"],
   sub: ["Pressing the button does nothing, or only clicks", "బటన్ నొక్కితే ఏమీ అవ్వదు, లేదా 'టిక్' అంటుంది"],
-  k: "self start button self avvatledu starter motor click",
+  k: "self start button self avvatledu starter motor click बटन चालू self nahi chalta",
   steps: [
    { on: "s", t: ["Brake lever pulled, switch on RUN", "బ్రేక్ లివర్ నొక్కి, స్విచ్ RUN లో"],
      how: ["The scooter starts only with a brake lever pulled. Pull it and see if the brake light comes on.", "బ్రేక్ లివర్ నొక్కితేనే స్కూటర్ స్టార్ట్ అవుతుంది. నొక్కి బ్రేక్ లైట్ వెలుగుతుందా చూడండి."],
@@ -72,7 +72,7 @@ const PROBLEMS = [
 { id: "cold", g: "start", icon: "sun",
   n: ["Hard to start in the morning", "పొద్దున స్టార్ట్ అవ్వడం కష్టం"],
   sub: ["Starts after many tries, then runs fine", "చాలాసార్లు ప్రయత్నిస్తే స్టార్ట్ అవుతుంది, తర్వాత బాగా నడుస్తుంది"],
-  k: "morning cold start podduna choke",
+  k: "morning cold start podduna choke ठंडा ठंडी चोक subah thanda",
   steps: [
    { f: "carb", t: ["Choke", "చోక్"],
      how: ["Pull the choke fully with the engine cold. Look at the carburettor: the choke flap or plunger must move.", "ఇంజిన్ చల్లగా ఉన్నప్పుడు చోక్ పూర్తిగా లాగండి. కార్బురేటర్‌లో చోక్ కదులుతోందా చూడండి."],
@@ -97,7 +97,7 @@ const PROBLEMS = [
 { id: "stall", g: "start", icon: "stop",
   n: ["Engine stops while running", "నడుస్తూ ఇంజిన్ ఆగిపోతోంది"],
   sub: ["Stops at signals, at idle, or on the road", "సిగ్నల్ దగ్గర, ఐడిల్‌లో లేదా రోడ్డు మీద ఆగిపోతుంది"],
-  k: "stall off aagipotundi engine off avutundi idle missing",
+  k: "stall off aagipotundi engine off avutundi idle missing मिसिंग रुक band ho jati hai",
   steps: [
    { on: "h", f: "fi", t: ["i3s switch", "i3s స్విచ్"],
      how: ["Hero bikes with i3s stop the engine by themselves in neutral at a signal. Pull the clutch: does it restart?", "i3s ఉన్న హీరో బైక్‌లు సిగ్నల్ దగ్గర న్యూట్రల్‌లో తమంతట తామే ఇంజిన్ ఆపుతాయి. క్లచ్ నొక్కితే మళ్లీ స్టార్ట్ అవుతోందా?"],
@@ -125,7 +125,7 @@ const PROBLEMS = [
 { id: "rain", g: "start", icon: "rain",
   n: ["Stopped after rain or washing", "వానలో లేదా వాష్ తర్వాత ఆగిపోయింది"],
   sub: ["Water on the plug, in the filter or in the petrol", "ప్లగ్, ఫిల్టర్ లేదా పెట్రోల్‌లో నీళ్లు"],
-  k: "rain water vaana neellu wash flood varsham",
+  k: "rain water vaana neellu wash flood varsham बरसात बाढ़ barish pani baarish",
   steps: [
    { t: ["Did it go through deep water?", "లోతు నీళ్లలో వెళ్లిందా?"],
      how: ["Ask the customer. If water was above the silencer or air box, do not start the engine. Look at the oil: milky white means water inside.", "కస్టమర్‌ని అడగండి. నీళ్లు సైలెన్సర్ లేదా ఎయిర్ బాక్స్ పైకి వస్తే ఇంజిన్ స్టార్ట్ చేయకండి. ఆయిల్ చూడండి: పాల లాగా తెల్లగా ఉంటే లోపలికి నీళ్లు వెళ్లాయి."],
@@ -150,7 +150,7 @@ const PROBLEMS = [
 { id: "mileage", g: "engine", icon: "drop",
   n: ["Low mileage", "మైలేజ్ తగ్గింది"],
   sub: ["Using more petrol than before", "ముందు కంటే ఎక్కువ పెట్రోల్ తాగుతోంది"],
-  k: "mileage average petrol ekkuva taagutundi milege",
+  k: "mileage average petrol ekkuva taagutundi milege एवरेज औसत petrol jyada",
   steps: [
    { t: ["Tyre pressure", "టైర్ గాలి"],
      how: ["Measure both tyres cold with a gauge, not by hand.", "రెండు టైర్లు చల్లగా ఉన్నప్పుడు గేజ్‌తో కొలవండి, చేత్తో కాదు."],
@@ -180,7 +180,7 @@ const PROBLEMS = [
 { id: "power", g: "engine", icon: "gauge",
   n: ["No pickup, less power", "పికప్ లేదు, పవర్ తక్కువ"],
   sub: ["Slow on a slope or with two people", "ఎత్తులో లేదా ఇద్దరితో నెమ్మదిగా వెళ్తోంది"],
-  k: "pickup power takkuva slow laagadam ledu speed ravatledu",
+  k: "pickup power takkuva slow laagadam ledu speed ravatledu दम स्पीड pickup nahi kam takat",
   steps: [
    { t: ["Throttle opens fully", "థ్రాటిల్ పూర్తిగా తెరుచుకుంటోందా"],
      how: ["Engine off. Twist the grip fully and look at the carburettor or throttle body: it must open fully and snap back.", "ఇంజిన్ ఆఫ్. యాక్సిలరేటర్ పూర్తిగా తిప్పి కార్బురేటర్/థ్రాటిల్ బాడీ చూడండి: పూర్తిగా తెరుచుకుని వెంటనే వెనక్కి రావాలి."],
@@ -208,7 +208,7 @@ const PROBLEMS = [
 { id: "noise", g: "engine", icon: "sound",
   n: ["Noise from the engine", "ఇంజిన్ నుంచి శబ్దం"],
   sub: ["Ticking, rattling or knocking", "టిక్ టిక్, గర గర, లేదా టక్ టక్"],
-  k: "noise sound sabdam tik tik tappet timing chain knocking",
+  k: "noise sound sabdam tik tik tappet timing chain knocking शोर awaz awaaz aawaz",
   steps: [
    { t: ["Oil level first", "ముందు ఆయిల్ లెవెల్"],
      how: ["Stop the engine, wait 3 minutes and check the dipstick.", "ఇంజిన్ ఆపి, 3 నిమిషాలు ఆగి, డిప్‌స్టిక్ చూడండి."],
@@ -231,7 +231,7 @@ const PROBLEMS = [
 { id: "smoke", g: "engine", icon: "smoke",
   n: ["Smoke from the silencer", "సైలెన్సర్ నుంచి పొగ"],
   sub: ["Blue, black or white: the colour tells the cause", "నీలం, నలుపు, తెలుపు: రంగే కారణం చెబుతుంది"],
-  k: "smoke poga blue white black",
+  k: "smoke poga blue white black धुंआ dhuan dhua",
   steps: [
    { t: ["White, only in the morning", "తెలుపు, పొద్దున మాత్రమే"],
      how: ["Thin white smoke that goes away in 2 to 3 minutes.", "2–3 నిమిషాల్లో పోయే పలచటి తెల్ల పొగ."],
@@ -251,7 +251,7 @@ const PROBLEMS = [
 { id: "hot", g: "engine", icon: "heat",
   n: ["Engine gets too hot", "ఇంజిన్ బాగా వేడెక్కుతోంది"],
   sub: ["Burning smell, loses power when hot", "కాలిన వాసన, వేడెక్కాక పవర్ తగ్గుతుంది"],
-  k: "heat hot overheating vedi engine",
+  k: "heat hot overheating vedi engine गर्म हीट garam",
   steps: [
    { t: ["Engine oil", "ఇంజిన్ ఆయిల్"],
      how: ["Check the level and colour. When was it last changed?", "లెవెల్, రంగు చూడండి. చివరిసారి ఎప్పుడు మార్చారు?"],
@@ -269,7 +269,7 @@ const PROBLEMS = [
 { id: "leak", g: "engine", icon: "leak",
   n: ["Oil leak", "ఆయిల్ లీక్"],
   sub: ["Oil drops below the bike", "బండి కింద ఆయిల్ చుక్కలు"],
-  k: "oil leak kaarutundi",
+  k: "oil leak kaarutundi ऑयल टपक रिस tel",
   steps: [
    { t: ["Find the real place", "అసలు చోటు కనుక్కోండి"],
      how: ["Wash and dry the engine, dust it with talcum powder and run it 5 minutes. Oil shows as a dark line. Follow it to the highest point.", "ఇంజిన్ కడిగి ఆరబెట్టి, టాల్కం పౌడర్ చల్లి 5 నిమిషాలు నడపండి. ఆయిల్ నల్ల గీతలా కనిపిస్తుంది. దాని పై చివర ఎక్కడో చూడండి."],
@@ -290,7 +290,7 @@ const PROBLEMS = [
 { id: "brake", g: "ride", icon: "brake",
   n: ["Brakes weak or noisy", "బ్రేకులు సరిగా పట్టడం లేదు"],
   sub: ["Long lever, squeal, or does not stop well", "లివర్ లోపలికి వెళ్తోంది, కీచు శబ్దం, సరిగా ఆగడం లేదు"],
-  k: "brake brakes padatledu sound keechu",
+  k: "brake brakes padatledu sound keechu ब्रेक नहीं लगता brake nahi lagta",
   steps: [
    { t: ["Free play", "ఫ్రీ ప్లే"],
      how: ["Measure how far the lever or pedal moves before the brake starts to hold.", "బ్రేక్ పట్టడం మొదలయ్యే వరకు లివర్/పెడల్ ఎంత కదులుతుందో కొలవండి."],
@@ -313,7 +313,7 @@ const PROBLEMS = [
 { id: "judder", g: "ride", icon: "belt", on: "s",
   n: ["Shaking or belt noise", "వణుకు లేదా బెల్ట్ శబ్దం"],
   sub: ["Scooter shakes when it starts to move", "కదలడం మొదలైనప్పుడు స్కూటర్ వణుకుతుంది"],
-  k: "judder vibration belt vanuku shaking cvt clutch",
+  k: "judder vibration belt vanuku shaking cvt clutch वाइब्रेशन कंपन jhatka",
   steps: [
    { t: ["Clutch shoes and bell", "క్లచ్ షూస్, బెల్"],
      how: ["Does it shake only for the first few metres? Open the left cover and look for shiny shoes or blue marks on the bell.", "మొదటి కొన్ని మీటర్లు మాత్రమే వణుకుతోందా? ఎడమ కవర్ తెరిచి మెరుస్తున్న షూస్, బెల్ మీద నీలం మచ్చలు చూడండి."],
@@ -334,7 +334,7 @@ const PROBLEMS = [
 { id: "clutch", g: "ride", icon: "gear", on: "m",
   n: ["Clutch or gear problem", "క్లచ్ లేదా గేర్ సమస్య"],
   sub: ["Slips, hard gears, or false neutral", "స్లిప్, గేర్ గట్టిగా పడటం, న్యూట్రల్ దొరకకపోవడం"],
-  k: "clutch gear slip hard neutral",
+  k: "clutch gear slip hard neutral गेयर",
   steps: [
    { t: ["Clutch free play", "క్లచ్ ఫ్రీ ప్లే"],
      how: ["Measure at the end of the lever. Too little causes slipping, too much causes hard gears.", "లివర్ చివర కొలవండి. తక్కువైతే స్లిప్, ఎక్కువైతే గేర్ గట్టిగా పడుతుంది."],
@@ -355,7 +355,7 @@ const PROBLEMS = [
 { id: "chain", g: "ride", icon: "chain", on: "m",
   n: ["Chain noise or loose chain", "చైన్ శబ్దం లేదా లూజ్"],
   sub: ["Rattles, jerks or comes off", "గర గర, జర్క్, లేదా జారిపోతుంది"],
-  k: "chain sprocket loose noise",
+  k: "chain sprocket loose noise चैन dhili awaz",
   steps: [
    { t: ["Chain slack", "చైన్ లూజు"],
      how: ["Main stand, neutral, engine off. Open the hole cap and move the chain up and down by hand. Turn the wheel and measure at the tightest place.", "మెయిన్ స్టాండ్, న్యూట్రల్, ఇంజిన్ ఆఫ్. హోల్ మూత తీసి చైన్‌ని పైకి కిందకి కదపండి. చక్రం తిప్పుతూ అత్యంత టైట్ చోట కొలవండి."],
@@ -374,7 +374,7 @@ const PROBLEMS = [
 { id: "wobble", g: "ride", icon: "wheel",
   n: ["Handle shakes or bike pulls", "హ్యాండిల్ వణుకు, పక్కకి లాగడం"],
   sub: ["Wobbles at speed or on bad roads", "స్పీడ్‌లో లేదా గతుకుల్లో ఊగుతుంది"],
-  k: "wobble handle shake vanuku balance bearing cone set",
+  k: "wobble handle shake vanuku balance bearing cone set बैलेंस handle kaanpta hilta",
   steps: [
    { t: ["Tyres", "టైర్లు"],
      how: ["Check the pressure, uneven wear, a bulge, or a tyre not seated evenly.", "గాలి, అసమానంగా అరగడం, ఉబ్బు, టైర్ సరిగా కూర్చోకపోవడం చూడండి."],
@@ -395,7 +395,7 @@ const PROBLEMS = [
 { id: "battery", g: "elec", icon: "battery",
   n: ["Battery goes down again and again", "బ్యాటరీ మాటిమాటికీ డౌన్"],
   sub: ["New battery also becomes weak", "కొత్త బ్యాటరీ కూడా బలహీనం అవుతుంది"],
-  k: "battery down charging avvatledu discharge",
+  k: "battery down charging avvatledu discharge चार्ज डिस्चार्ज battery charge nahi",
   steps: [
    { t: ["Battery itself", "బ్యాటరీనే"],
      how: ["Charge it fully, remove it, and measure after one night. Below about 12.4 V means it cannot hold charge.", "ఫుల్ చార్జ్ చేసి, బయటకి తీసి, ఒక రాత్రి తర్వాత కొలవండి. 12.4 V కంటే తక్కువ అంటే చార్జ్ నిలవడం లేదు."],
@@ -413,7 +413,7 @@ const PROBLEMS = [
 { id: "lights", g: "elec", icon: "lamp",
   n: ["Light, horn or indicator not working", "లైట్, హారన్, ఇండికేటర్ పని చేయడం లేదు"],
   sub: ["One not working, or all of them", "ఒకటి మాత్రమే, లేదా అన్నీ"],
-  k: "light horn indicator headlight bulb",
+  k: "light horn indicator headlight bulb बत्ती हार्न batti",
   steps: [
    { t: ["One or all?", "ఒకటా, అన్నీనా?"],
      how: ["Try every light and the horn. If nothing works, check the fuse and battery before anything else.", "అన్ని లైట్లు, హారన్ చూడండి. ఏదీ పని చేయకపోతే ముందు ఫ్యూజ్, బ్యాటరీ చూడండి."],
@@ -434,7 +434,7 @@ const PROBLEMS = [
 { id: "fi", g: "elec", icon: "engine", f: "fi",
   n: ["Engine warning light is on", "ఇంజిన్ వార్నింగ్ లైట్ వెలుగుతోంది"],
   sub: ["BS6 bikes: the ECU has found a fault", "BS6 బైక్‌లు: ECU ఒక ఫాల్ట్ కనుక్కుంది"],
-  k: "check engine light warning light mil sensor bs6 fi",
+  k: "check engine light warning light mil sensor bs6 fi चेक इंजन लाइट सेंसर",
   steps: [
    { t: ["Is it really a fault?", "నిజంగా ఫాల్ట్ ఉందా?"],
      how: ["Key ON: the light must come on. Start the engine: it must go off. If it goes off, there is no fault now.", "కీ ON చేస్తే లైట్ రావాలి. ఇంజిన్ స్టార్ట్ చేస్తే పోవాలి. పోతే ఇప్పుడు ఫాల్ట్ లేదు."],

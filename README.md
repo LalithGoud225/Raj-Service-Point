@@ -1,6 +1,6 @@
 # Raj Service Point
 
-Website for a two-wheeler workshop, in English and Telugu. No server, no build step and no running cost: it is plain HTML, CSS and JavaScript.
+Website for a two-wheeler workshop, in English, Telugu and Hindi. No server, no build step and no running cost: it is plain HTML, CSS and JavaScript.
 
 | Page | For | What it does |
 |---|---|---|
@@ -29,8 +29,9 @@ After the first visit the site also works without internet. On a phone, "Add to 
 | `js/data-parts.js` | 18 part guides and the Honda blink codes |
 | `js/data-inside.js` | Extra parts, the steps of each system, and where each check is on the bike (`WHERE`, same order as the checks) |
 | `js/bike-art.js` | The two bike drawings. `data-a` is a part name, `data-f` a flow |
-| `js/data-bikes.js` | Figures and service intervals per bike |
+| `js/data-bikes.js` | Figures and service intervals per bike. `FIG_WORDS` translates the words inside the figures |
 | `js/home.js` | List of services |
+| `js/lang-hi.js` | The Hindi for all of the above: `"English text": "हिंदी"`. The English must match exactly, so if you change an English text, change it here too. Missing texts are shown in English |
 
 After any change, increase `VERSION` in `sw.js` so phones pick up the new files.
 

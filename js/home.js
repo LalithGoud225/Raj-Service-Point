@@ -21,9 +21,10 @@ function drawDue() {
     return { en, te, act, next, left, pc: Math.round(100 * (gap - left) / gap), soon: left <= 500 };
   }).sort((a, c) => a.left - c.left);
   $("first").innerHTML = list.slice(0, 3).map(d => `<div class="${d.soon ? "soon" : ""}"><span>${esc(T(d.en, d.te))}</span><b>${num(d.left)}</b><small>${esc(T("km left", "కి.మీ. ఉంది"))}</small></div>`).join("");
-  $("bars").innerHTML = list.map(d => `<li><div><b>${esc(T(d.en, d.te))}</b><span class="${d.soon ? "soon" : ""}">${esc(T(`${word[d.act][0]} at ${num(d.next)} km, ${num(d.left)} km left`, `${num(d.next)} కి.మీ. దగ్గర ${word[d.act][1]}, ఇంకా ${num(d.left)} కి.మీ.`))}</span></div><div class="track"><i class="${d.soon ? "hot" : ""}" style="width:${d.pc}%"></i></div></li>`).join("");
+  $("bars").innerHTML = list.map(d => `<li><div><b>${esc(T(d.en, d.te))}</b><span class="${d.soon ? "soon" : ""}">${esc(T(`${word[d.act][0]} at ${num(d.next)} km, ${num(d.left)} km left`, `${num(d.next)} కి.మీ. దగ్గర ${word[d.act][1]}, ఇంకా ${num(d.left)} కి.మీ.`, `${num(d.next)} km पर ${hindi(word[d.act][0])}, ${num(d.left)} km बाकी`))}</span></div><div class="track"><i class="${d.soon ? "hot" : ""}" style="width:${d.pc}%"></i></div></li>`).join("");
   $("dueNote").textContent = T(`Intervals from: ${b.src}, for ${b.model[0]}. This assumes earlier services were done on time. Oil is due every 6 months even if you ride less. Dusty roads need earlier service.`,
-    `ఈ దూరాలు ${b.model[1]} కోసం: ${b.src}. ఇంతకుముందు సర్వీస్‌లు సమయానికి చేయించారని అనుకుని లెక్క. తక్కువ నడిపినా 6 నెలలకి ఆయిల్ మార్చాలి. దుమ్ము రోడ్లలో ముందుగానే సర్వీస్ చేయించండి.`);
+    `ఈ దూరాలు ${b.model[1]} కోసం: ${b.src}. ఇంతకుముందు సర్వీస్‌లు సమయానికి చేయించారని అనుకుని లెక్క. తక్కువ నడిపినా 6 నెలలకి ఆయిల్ మార్చాలి. దుమ్ము రోడ్లలో ముందుగానే సర్వీస్ చేయించండి.`,
+    `ये दूरियाँ ${hindi(b.model[0])} के लिए हैं: ${b.src}। माना गया है कि पिछली सर्विस समय पर हुई थीं। कम चलाने पर भी 6 महीने में तेल बदलें। धूल वाली सड़कों पर सर्विस पहले कराएँ।`);
 }
 /* the opening picture and the see-through bike */
 let kind = BIKES[dueBike].kind, inside;
@@ -58,9 +59,9 @@ function draw() {
   if (keepP) $("bProb").value = keepP;
   const soon = T("Coming soon", "త్వరలో");
   const phone = SHOP.phone ? `<a href="tel:+${digits(SHOP.phone)}">${esc(SHOP.phone)}</a>` : soon;
-  const addr = L([SHOP.address.en, SHOP.address.te || SHOP.address.en]) || soon;
+  const addr = (SHOP.address[lang] || SHOP.address.en) || soon;
   const map = /^https:\/\//.test(SHOP.mapLink) ? `<br><a href="${esc(SHOP.mapLink)}" target="_blank" rel="noopener">${T("Open in Google Maps", "Google Maps లో చూడండి")}</a>` : "";
-  $("visitList").innerHTML = [[T("Address", "చిరునామా"), esc(addr) + map], [T("Open", "సమయం"), esc(L([SHOP.hours.en, SHOP.hours.te || SHOP.hours.en]) || soon)], [T("Phone", "ఫోన్"), phone]].map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join("");
+  $("visitList").innerHTML = [[T("Address", "చిరునామా"), esc(addr) + map], [T("Open", "సమయం"), esc(SHOP.hours[lang] || SHOP.hours.en || soon)], [T("Phone", "ఫోన్"), phone]].map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join("");
   $("noNum").hidden = !!digits(SHOP.whatsapp);
   if (SHOP.phone) { $("callBtn").hidden = false; $("callBtn").href = "tel:+" + digits(SHOP.phone); $("callBtn").textContent = T("Call ", "కాల్ ") + SHOP.phone; }
 }

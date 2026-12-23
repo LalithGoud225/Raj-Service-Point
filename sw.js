@@ -1,6 +1,6 @@
 /* Keeps the site working when the shop has no internet. Change VERSION after every update. */
-const VERSION = "rsp-2";
-const FILES = ["./", "index.html", "guide.html", "manifest.webmanifest", "css/site.css", "css/guide.css", "css/art.css", "img/icon.svg", "js/config.js", "js/common.js", "js/data-bikes.js", "js/data-problems.js", "js/data-parts.js", "js/data-inside.js", "js/bike-art.js", "js/inside.js", "js/home.js", "js/guide.js"];
+const VERSION = "rsp-3";
+const FILES = ["./", "index.html", "guide.html", "manifest.webmanifest", "css/site.css", "css/guide.css", "css/art.css", "img/icon.svg", "js/config.js", "js/lang-hi.js", "js/common.js", "js/data-bikes.js", "js/data-problems.js", "js/data-parts.js", "js/data-inside.js", "js/bike-art.js", "js/inside.js", "js/home.js", "js/guide.js"];
 self.addEventListener("install", e => e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES.map(f => new Request(f, { cache: "reload" })))).then(() => self.skipWaiting())));
 self.addEventListener("activate", e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith("rsp-") && k !== VERSION).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener("fetch", e => {
